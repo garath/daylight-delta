@@ -67,21 +67,20 @@ repository, not a standalone dashboard-plugin repository.
 
 Home Assistant 2026.11 and later use the built-in Marketplace instead of the
 HACS custom integration. HACS is the installation route for supported older
-Home Assistant versions. Both paths below require a published repository and
-release asset; they are not published by this source bundle.
+Home Assistant versions. Both paths below require a published repository.
 
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
 ### Marketplace or HACS
 
-1. Publish this project to a public GitHub repository and create a GitHub
-   release containing `daylight_delta.zip`, as described under
-   [Publishing](#publishing). Or use an existing published release.
+1. Publish this project to a public GitHub repository.
 2. In the Marketplace (Home Assistant 2026.11+) or HACS (Home Assistant
    2026.10.4 or newer within the 2026.10 series), add that repository as a
-   custom **Integration** repository, then install the
-   release. Catalog listing is not required for a custom repository.
+   custom **Integration** repository, then install it. Without a GitHub
+   release, the latest commit on `main` is installed; when releases exist,
+   select `main` in the version picker to keep tracking the branch. Catalog
+   listing is not required for a custom repository.
 3. If prompted, restart Home Assistant. Updates of an already-loaded
    integration require a restart.
 4. Open **Settings > Devices & services > Add integration**, search for
@@ -196,22 +195,19 @@ frontend source layout.
 
 ## Manifest and HACS configuration
 
-The complete metadata files are included in the repository. The essential
-release settings in `hacs.json` are:
+The complete metadata files are included in the repository. `hacs.json` is:
 
 ```json
 {
   "name": "Daylight Delta",
-  "homeassistant": "2026.10.4",
-  "zip_release": true,
-  "filename": "daylight_delta.zip",
-  "hide_default_branch": true
+  "homeassistant": "2026.10.4"
 }
 ```
 
-`zip_release` installs the generated asset into the integration folder, and
-`hide_default_branch` prevents HACS from offering a branch instead of a
-versioned release. The manifest declares a UI config flow, a single config
+HACS installs `custom_components/daylight_delta/` directly from the selected
+branch or tag, so the default branch can be installed without a release
+asset. Keep the copies in `custom_components/daylight_delta/frontend/` in
+sync with `frontend/` (see `scripts/sync_frontend.py`). The manifest declares a UI config flow, a single config
 entry, local calculation, the HTTP dependency, and the pinned astronomy
 library.
 
