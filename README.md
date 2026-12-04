@@ -244,11 +244,11 @@ defines Home Assistant hassfest and HACS validation jobs.
 
 ## Publishing
 
-The manifest currently assumes `garath/daylight-delta` for documentation and
-issue URLs and `@garath` as the code owner. These are publication placeholders,
-not a claim that the repository exists. Update them if the repository or owner
-differs. Choose a license, set a repository description and topics, and enable
-issues before publishing.
+The manifest uses `garath/daylight-delta` for documentation and issue URLs and
+`@garath` as the code owner. Update them if the repository or owner differs.
+This repository uses the MIT license and has a description and topics for HACS
+validation; keep those repository settings current and enable issues before
+publishing.
 
 For each release:
 
