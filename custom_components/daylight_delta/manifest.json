@@ -1,0 +1,15 @@
+{
+  "domain": "daylight_delta",
+  "name": "Daylight Delta",
+  "categories": ["helpers.calculate_value"],
+  "codeowners": ["@garath"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/garath/daylight-delta#readme",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/garath/daylight-delta/issues",
+  "requirements": ["astronomy-engine==2.1.19"],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

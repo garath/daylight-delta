@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Daylight Delta",
+        "description": "Use Home Assistant's location and time zone to calculate daylight and solstices. No account or network service is required."
+      }
+    },
+    "abort": {
+      "already_configured": "Daylight Delta is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "daylight_delta": {
+        "name": "Daylight delta"
+      },
+      "daylight_duration": {
+        "name": "Daylight duration"
+      },
+      "net_daylight_recovered": {
+        "name": "Net daylight recovered"
+      },
+      "days_until_solstice": {
+        "name": "Days until solstice"
+      }
+    }
+  }
+}

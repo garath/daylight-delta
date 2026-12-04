@@ -1,0 +1,7 @@
+{
+  "name": "Daylight Delta",
+  "homeassistant": "2026.10.4",
+  "zip_release": true,
+  "filename": "daylight_delta.zip",
+  "hide_default_branch": true
+}

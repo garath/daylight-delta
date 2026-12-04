@@ -1,0 +1,2 @@
+astronomy-engine==2.1.19
+pytest-homeassistant-custom-component==0.13.375
