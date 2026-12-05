@@ -172,6 +172,7 @@ async def test_frontend_resources_are_served(
     client = await hass_client_no_auth()
     for filename in (
         "daylight-common.js",
+        "daylight-messages.js",
         "daylight-delta-card.js",
         "daylight-encouragement-card.js",
     ):

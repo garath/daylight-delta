@@ -2,17 +2,21 @@
 
 > Hey.
 >
-> The world is a little brighter today.
+> 🌅 Tiny victories count 🎉
+>
+> You've picked up another 1m 30s of daylight today.
 >
 > Have a great day.
 >
-> You're awesome.
+> Remember, you are awesome.
+>
+> Don't let the bastards grind you down!
 
 Daylight Delta is a local Home Assistant integration and two dashboard cards.
 It calculates the length of daylight for your configured location, how it has
 changed, and when the next solstice falls. The encouragement card changes its
-message when daylight is decreasing, unchanged, or unavailable; it does not
-claim that every day is brighter.
+daily note with the seasons, celebrating solstices and keeping encouragement
+upbeat even when daylight is decreasing. It does not claim every day is brighter.
 
 ## Entities and definitions
 
@@ -113,8 +117,9 @@ Add each of the following URLs as a **JavaScript module**:
 /daylight_delta/daylight-encouragement-card.js
 ```
 
-Both modules import `/daylight_delta/daylight-common.js` themselves; do not
-register the shared module as an additional resource. For dashboards that
+Both modules import `/daylight_delta/daylight-common.js` themselves; the
+encouragement card also imports `/daylight_delta/daylight-messages.js`. Do not
+register these shared modules as additional resources. For dashboards that
 manage resources in YAML, add the same two URLs as resources of type `module`.
 These static files are accessible without authentication to anyone who can
 reach your Home Assistant instance; they contain no credentials.
@@ -144,6 +149,112 @@ them if you renamed an entity. The first card also accepts an optional string
 unknown entity, unavailable state, invalid number, or unsupported unit is
 shown as unavailable instead of being interpreted as zero.
 
+### Encouragement card options
+
+This is the same encouragement card, with a daily headline, a friendly note,
+and a separated footer. All configuration is optional except the card `type`.
+
+| Option | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `entity` | entity ID string | `sensor.daylight_delta` | Daylight change; supports the integration's duration units. |
+| `solstice_entity` | entity ID string | `sensor.days_until_solstice` | Supplies the local solstice date and hemisphere-aware season. Change this if renamed. |
+| `footer_style` | `fixed` or `rotating` | `fixed` | Always use the core footer, or select one of six daily footers. |
+| `show_footer` | boolean | `true` | Set to `false` to hide the footer, regardless of style. |
+
+Unknown footer styles and non-boolean `show_footer` values are rejected.
+
+```yaml
+type: custom:daylight-encouragement-card
+entity: sensor.daylight_delta
+footer_style: fixed
+```
+
+The default footer always reads:
+
+> Have a great day.
+>
+> Remember, you are awesome.
+>
+> Don't let the bastards grind you down!
+
+For a daily footer variant:
+
+```yaml
+type: custom:daylight-encouragement-card
+entity: sensor.daylight_delta
+footer_style: rotating
+```
+
+Or omit the footer entirely:
+
+```yaml
+type: custom:daylight-encouragement-card
+entity: sensor.daylight_delta
+show_footer: false
+```
+
+### Daily message catalog and selection
+
+`frontend/daylight-messages.js` contains the complete catalog, organized as
+headline/body pairs: **20 increasing**, **20 decreasing**, **10 winter-solstice**,
+**10 summer-solstice**, and **3 steady-day** notes, plus **6 footers**.
+Increasing notes substitute `{time}` with the formatted, unsigned daylight gain.
+Decreasing notes offer perspective and small joys without listing daylight loss;
+the metrics card still supplies exact signed changes.
+
+Each pool is selected with a date-derived FNV-1a hash, salted by category
+(or `footer`). Nothing is random: the same date and category always give the
+same note across dashboard refreshes and card instances. Footers are selected
+independently. A new date can select a new note; adjacent days can repeat.
+The date uses Home Assistant's configured time zone, falling back to the
+browser's zone if no HA time zone is supplied. A connected card checks for
+date rollover every minute, even without a sensor update; its timer stops
+when removed from the dashboard.
+
+Solstice notes take priority over the delta sign when the solstice entity has
+a valid zero countdown, today's `solstice_date`, and a `season` of `winter` or
+`summer`. Dates and seasons come from the integration, not hard-coded June or
+December assumptions. Missing or unavailable solstice data leaves the card
+using the delta-based pool. Unavailable or invalid delta data displays an
+explicit diagnostic rather than inventing a gain; the footer is still shown.
+
+### Example card renderings
+
+These illustrate actual catalog entries; the day's date determines which entry
+appears. With the default fixed footer, an increasing-day card can read:
+
+> 🌅 It's getting a little brighter 🎉
+>
+> Today you get to enjoy an extra 1m 30s of daylight!
+>
+> Have a great day.
+>
+> Remember, you are awesome.
+>
+> Don't let the bastards grind you down!
+
+A decreasing-day note, with a rotating footer:
+
+> 🌅 Keep the faith 🎉
+>
+> The seasons keep turning.
+> The light always comes back.
+>
+> Keep going.
+> I'm rooting for you.
+
+Solstice notes with `show_footer: false`:
+
+> 🌅 The Light Returns 🎉
+>
+> Today marks the turning point of the year.
+> The season of growing daylight begins.
+
+> 🌅 Peak Sunshine 🎉
+>
+> Today is summer solstice, the year's daylight celebration.
+> Take a moment to enjoy it.
+
 ## Repository layout
 
 ```text
@@ -156,11 +267,12 @@ custom_components/daylight_delta/
   calculations.py            # Daylight and solstice calculations
   sensor.py                  # Four sensor descriptions and entities
   translations/en.json       # English flow and entity translations
-  frontend/                  # Installable copies of the three card modules
+  frontend/                  # Installable copies of the four frontend modules
   brand/icon.png             # 256 x 256 integration icon
   brand/icon@2x.png          # High-resolution icon
 frontend/
   daylight-common.js         # Shared validation and duration formatting
+  daylight-messages.js       # Complete message pools and daily date/hash helpers
   daylight-delta-card.js     # Metrics card
   daylight-encouragement-card.js
 scripts/
@@ -260,7 +372,7 @@ For each release:
 
 ## Possible future enhancements
 
-- Translations and configurable message styles.
+- Translations and additional message styles.
 - A visual card editor and accessibility review in real browsers.
 - Optional per-entry location overrides or historical daylight trends.
 - Additional diagnostics and broader time-zone/astronomical cross-checks.

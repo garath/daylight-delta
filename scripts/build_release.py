@@ -8,6 +8,7 @@ COMPONENT = ROOT / "custom_components" / "daylight_delta"
 FRONTEND = ROOT / "frontend"
 FRONTEND_FILES = (
     "daylight-common.js",
+    "daylight-messages.js",
     "daylight-delta-card.js",
     "daylight-encouragement-card.js",
 )
